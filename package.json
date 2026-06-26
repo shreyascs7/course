@@ -1,0 +1,24 @@
+{
+  "name": "course-management-portal",
+  "version": "1.0.0",
+  "description": "Internship level course management portal with vanilla frontend and Express/MongoDB backend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "author": "Student Intern",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.2.0",
+    "dotenv": "^16.4.5",
+    "express-session": "^1.18.0",
+    "connect-mongo": "^5.0.0",
+    "joi": "^17.11.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}

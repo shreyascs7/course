@@ -1,0 +1,22 @@
+{
+  "name": "course-management-portal",
+  "version": "1.0.0",
+  "description": "Internship‑level Course Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "Student Intern",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^4.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3",
+    "joi": "^17.13.3",
+    "mongoose": "^8.4.2"
+  }
+}

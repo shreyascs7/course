@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse, add, edit, and delete courses on CourseMgmt." />
+  <title>Courses — CourseMgmt</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Courses page specific ── */
+    .courses-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2rem 0 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .courses-toolbar h1 {
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+    }
+
+    .courses-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      margin-bottom: 3rem;
+    }
+
+    /* Course card */
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .course-card:hover {
+      border-color: var(--color-border-light);
+      transform: translateY(-2px);
+    }
+
+    .course-code {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .course-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.6rem;
+      line-height: 1.35;
+    }
+
+    .course-desc {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+      padding-top: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .course-meta strong { color: var(--color-text-secondary); }
+
+    .course-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .course-actions button {
+      flex: 1;
+      font-size: 0.8rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .btn-edit  { background-color: var(--color-warning) !important; }
+    .btn-edit:hover  { background-color: #d4891e !important; }
+    .btn-delete { background-color: var(--color-danger) !important; }
+    .btn-delete:hover { background-color: #c93c3c !important; }
+
+    /* Add/Edit form panel */
+    .form-panel {
+      display: none;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .courses-toolbar { flex-direction: column; align-items: stretch; }
+      .courses-toolbar button { width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-actions { flex-direction: column; }
+      .form-actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="logo"><a href="index.html">📚 CourseMgmt</a></div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Toolbar -->
+    <div class="courses-toolbar">
+      <h1>All Courses</h1>
+      <button id="addCourseBtn">+ Add course</button>
+    </div>
+
+    <!-- Add / Edit form panel -->
+    <div class="form-panel" id="courseFormContainer">
+      <h2 id="formTitle">Add new course</h2>
+      <form id="courseForm" novalidate>
+        <input type="hidden" id="courseId" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Course title <span style="color:var(--color-danger)">*</span></label>
+            <input type="text" id="title" placeholder="e.g. Introduction to CS" required />
+          </div>
+          <div class="form-group">
+            <label for="code">Course code <span style="color:var(--color-danger)">*</span></label>
+            <input type="text" id="code" placeholder="e.g. CS101" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="credits">Credits <span style="color:var(--color-danger)">*</span></label>
+          <input type="number" id="credits" min="1" max="6" placeholder="1 – 6" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span style="color:var(--color-text-muted);font-weight:400">(optional)</span></label>
+          <textarea id="description" rows="3" placeholder="Brief overview of what this course covers..."></textarea>
+        </div>
+
+        <p class="error-msg" id="courseError"></p>
+
+        <div class="form-actions">
+          <button type="submit" id="saveCourseBtn">Save course</button>
+          <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Courses grid -->
+    <div class="courses-grid" id="coursesList">
+      <div class="loading-state"><div class="spinner"></div></div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CourseMgmt</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/courses.js"></script>
+</body>
+</html>
